@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>seth&sa_weddinghomepage</title>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Kantumruy+Pro:ital,wght@0,100..700;1,100..700&family=Koulen&family=Moul&display=swap");
+      * {
+        margin: 0;
+      }
+      :root {
+        --primary-color--: #de8e1b;
+        --tittle-font-size--: 1.125em;
+        --text-font-size--: 16px;
+        --tittle-font--: "Koulen", sans-serif;
+        --text-font--: "Kantumruy Pro", sans-serif;
+      }
+      .container {
+        height: 100vh;
+        background-color: rgb(255, 255, 255);
+        background-image: linear-gradient(rgba(255, 255, 255, 0.78)),
+          url("Link/Asset/home_page_bg.jpg");
+        background-position: center;
+        background-size: cover;
+        overflow: scroll;
+        padding: 20px;
+        display: flex;
+        align-items: center;
+        flex-direction: column;
+      }
+      .maintittle {
+        margin-top: 120px;
+        width: 80%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+      .maintittle img {
+        width: 100%;
+      }
+      .groom_bride {
+        margin-top: 20px;
+        width: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+      .groom_bride img {
+        width: 100%;
+        object-fit: cover;
+      }
+      .guest_textbox {
+        margin-top: 100px;
+        width: 70%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+      .guest_textbox img {
+        width: 100%;
+      }
+      #openbtn {
+        margin-top: 20px;
+        margin-bottom: 20px;
+        width: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+      #openbtn img {
+        width: 100%;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        cursor: pointer;
+        transition: all 0.3s ease;
+        animation: pulse 2.5s infinite ease-in-out; /* pulse loop */
+      }
+      @keyframes pulse {
+        0% {
+          transform: scale(1);
+          box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+        50% {
+          transform: scale(1.05);
+          box-shadow: 0 6px 18px rgba(226, 144, 23, 0.5);
+        }
+        100% {
+          transform: scale(1);
+          box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+      }
+      p {
+        font-family: var(--tittle-font--);
+        font-weight: 400;
+        font-style: normal;
+        color: var(--primary-color--);
+        font-size: var(--tittle-font-size--);
+      }
+      a {
+        font-family: var(--text-font--);
+        font-weight: 400;
+        font-style: normal;
+        color: var(--primary-color--);
+        font-size: var(--text-font-size--);
+      }
+      #countdowndate {
+        width: 45%;
+        margin-top: 15px;
+        display: flex;
+        justify-content: center;
+        gap: 5px;
+      }
+
+      .count-box {
+        border: 3px solid var(--primary-color--);
+        border-radius: 10px;
+        width: 30px;
+        padding: 10px;
+        text-align: center;
+        color: var(--primary-color--);
+        font-weight: bold;
+      }
+
+      .count-box .num {
+        font-family: var(--text-font--);
+        font-weight: 600;
+        font-style: normal;
+        font-size: 22px;
+        display: block;
+      }
+
+      .count-box .label {
+        font-family: var(--text-font--);
+        font-weight: 500;
+        font-style: normal;
+        font-size: var(--text-font-size--);
+      }
+      .container > * {
+        opacity: 0;
+        transform: translateY(20px);
+        animation: fadeUp 1.3s ease forwards; /* slower fade (was 700ms) */
+        animation-delay: calc(
+          var(--i) * 400ms
+        ); /* bigger gap between children */
+        will-change: opacity, transform;
+      }
+
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* Accessibility: reduce motion if user prefers */
+      @media (prefers-reduced-motion: reduce) {
+        .container > * {
+          animation: none;
+          opacity: 1;
+          transform: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="maintittle">
+        <img src="./Link/Asset/tittle.png" alt="picture" />
+      </div>
+      <div class="groom_bride">
+        <img src="./Link/Asset/groom&bride_frame.png" alt="picture" />
+      </div>
+      <p>មានកិត្តិយសសូមគោរពអញ្ជើញ</p>
+      <div class="guest_textbox">
+        <img src="./Link/Asset/line.png" alt="picture" />
+      </div>
+      <a id="openbtn" href="invitation_page.html">
+        <img src="./Link/Icon/open_click.png" alt="picture" />
+      </a>
+      <a>ចំនួនថ្ងៃរាប់ថយក្រោយ</a>
+      <div id="countdowndate">
+        <div class="count-box">
+          <span id="days" class="num">00</span>
+          <span class="label">ថ្ងៃ</span>
+        </div>
+        <div class="count-box">
+          <span id="hours" class="num">00</span>
+          <span class="label">ម៉ោង</span>
+        </div>
+        <div class="count-box">
+          <span id="minutes" class="num">00</span>
+          <span class="label">នាទី</span>
+        </div>
+        <div class="count-box">
+          <span id="seconds" class="num">00</span>
+          <span class="label">វិនាទី</span>
+        </div>
+      </div>
+      <script>
+        // Set your wedding date here
+        const weddingDate = new Date("2025-10-27T00:00:00").getTime();
+
+        const timer = setInterval(function () {
+          const now = new Date().getTime();
+          const distance = weddingDate - now;
+
+          const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+          const hours = Math.floor(
+            (distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)
+          );
+          const minutes = Math.floor(
+            (distance % (1000 * 60 * 60)) / (1000 * 60)
+          );
+          const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+          document.getElementById("days").textContent = String(days).padStart(
+            2,
+            "0"
+          );
+          document.getElementById("hours").textContent = String(hours).padStart(
+            2,
+            "0"
+          );
+          document.getElementById("minutes").textContent = String(
+            minutes
+          ).padStart(2, "0");
+          document.getElementById("seconds").textContent = String(
+            seconds
+          ).padStart(2, "0");
+
+          if (distance < 0) {
+            clearInterval(timer);
+            document.getElementById("countdowndate").innerHTML =
+              "<h3>🎉 ពិធីចាប់ផ្តើមហើយ 🎉</h3>";
+          }
+        }, 1000);
+      </script>
+      <script>
+        // Auto-assign a stagger index to each direct child of .container
+        window.addEventListener("DOMContentLoaded", () => {
+          document.querySelectorAll(".container > *").forEach((el, i) => {
+            el.style.setProperty("--i", i); // 0,1,2,3...
+          });
+        });
+      </script>
+    </div>
+  </body>
+</html>
